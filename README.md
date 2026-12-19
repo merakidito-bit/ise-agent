@@ -116,35 +116,36 @@ The graph, both interrupts, and the bounded loop are wired in
 ### File structure
 
 ```
-app.py                        Streamlit shell: streams the graph, renders monitor + report
-strategy_engine/
-  graph.py                    nine-node StateGraph — wiring, both interrupts, research loop
-  state.py                    shared EngineState + reducers
-  report.py                   deterministic report model (code owns every number)
-  report_html.py              report -> styled HTML (on-screen + self-contained download)
-  ui_monitor.py               pure sidebar-monitor logic (statuses, rows, step labels)
-  core/
-    llm.py                    single LLM gateway — OpenRouter call + token/cost + audit
-    db.py                     SQLite connections — checkpointer DB + evidence ledger
-    numeric_guard.py          deterministic guard: no ungrounded number reaches the report
-    prompt_rules.py           shared prompt clauses reused across generative nodes
-  nodes/
-    decision_context.py       Node 1  frame decision; question vs thesis; G1 confirm
-    entry_discovery.py        Node 2  entry / discovery lens (structural pass-through)
-    hypothesis_engine.py      Node 3  atomic claims; blind spots + counter-hypothesis
-    analytical_router.py      Node 4  select an executable method chain
-    research_execution.py     Node 5  acquire bounded sources (placeholder = swap point)
-    evidence_validation.py    Node 6  claims / evidence / contradiction / sufficiency loop
-    thesis_synthesis.py       Node 7  methods; insights + foresight; adjudicate; report
-    decision_human_review.py  Node 8  HITL gate — Approve / Request more / Reject
-    memory_output.py          Node 9  persist evidence + strategy memory (long-term)
-  methods/
-    registry.py               static spec of each analytical method (router picks here)
-    executors/                per-method executors (extension point)
-  models/
-    ledger.py                 typed evidence-ledger records (sources, evidence, hypotheses)
-tests/                        pytest suite — graph, nodes, report, HTML, monitor, ledger, HITL
-env.example                   copy to .env
+.
+├── app.py                             Streamlit shell: streams the graph, renders monitor + report
+├── strategy_engine/
+│   ├── graph.py                       nine-node StateGraph: wiring, both interrupts, research loop
+│   ├── state.py                       shared EngineState + reducers
+│   ├── report.py                      deterministic report model (code owns every number)
+│   ├── report_html.py                 report -> styled HTML (on-screen + self-contained download)
+│   ├── ui_monitor.py                  pure sidebar-monitor logic (statuses, rows, step labels)
+│   ├── core/
+│   │   ├── llm.py                     single LLM gateway: OpenRouter call + token/cost + audit
+│   │   ├── db.py                      SQLite connections: checkpointer DB + evidence ledger
+│   │   ├── numeric_guard.py           deterministic guard: no ungrounded number reaches the report
+│   │   └── prompt_rules.py            shared prompt clauses reused across generative nodes
+│   ├── nodes/
+│   │   ├── decision_context.py        Node 1  frame decision; question vs thesis; G1 confirm
+│   │   ├── entry_discovery.py         Node 2  entry / discovery lens (structural pass-through)
+│   │   ├── hypothesis_engine.py       Node 3  atomic claims; blind spots + counter-hypothesis
+│   │   ├── analytical_router.py       Node 4  select an executable method chain
+│   │   ├── research_execution.py      Node 5  acquire bounded sources (placeholder = swap point)
+│   │   ├── evidence_validation.py     Node 6  claims / evidence / contradiction / sufficiency loop
+│   │   ├── thesis_synthesis.py        Node 7  methods; insights + foresight; adjudicate; report
+│   │   ├── decision_human_review.py   Node 8  HITL gate: Approve / Request more / Reject
+│   │   └── memory_output.py           Node 9  persist evidence + strategy memory (long-term)
+│   ├── methods/
+│   │   ├── registry.py                static spec of each analytical method (router picks here)
+│   │   └── executors/                 per-method executors (extension point)
+│   └── models/
+│       └── ledger.py                  typed evidence-ledger records (sources, evidence, hypotheses)
+├── tests/                             pytest suite: graph, nodes, report, HTML, monitor, ledger, HITL
+└── env.example                        copy to .env
 ```
 
 ---
