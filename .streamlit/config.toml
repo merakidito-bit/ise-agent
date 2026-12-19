@@ -1,0 +1,9 @@
+[theme]
+# ISE design system (DESIGN_SYSTEM.md). primaryColor drives every
+# native control (radios, checkboxes, sliders, focus rings) so they
+# read green instead of Streamlit's default red.
+primaryColor = "#10B981"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAF9"
+textColor = "#14261E"
+font = "sans serif"
